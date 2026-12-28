@@ -15,6 +15,15 @@ upstream = {
     "7aa1bb617ff3de9f3a68e6f2e91e5055acd2eecced677628f341a342130f18d5",
 }
 reports = {
+    "Sauer.Links.Short.at_most_two",
+    "Sauer.Links.Short.ordinary",
+    "Sauer.Links.Short.all_four",
+    "Sauer.Links.stable_ten_of_rich",
+    "Sauer.Links.link_of_deletion",
+    "Sauer.Links.inputs_iff_three",
+    "Sauer.Links.inputs_from_ranges",
+    "Sauer.Links.through_sixteen_from_ranges",
+    "Sauer.Links.twenty_from_ranges",
     "Sauer.Links.dense_decomposition_sixteen",
     "Sauer.Links.Order16.vertex_total",
     "Sauer.Links.Order16.step_total",

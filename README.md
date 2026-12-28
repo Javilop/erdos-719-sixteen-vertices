@@ -8,6 +8,8 @@ $$h-3m\le\mathrm{ex}_3(16,K^{(3)}_4),\qquad 25m\ge 13h-4787.$$
 
 The first inequality settles the sixteen-vertex case in rank three of [Erdős Problem 719](https://www.erdosproblems.com/719). This is a partial result on the general problem. The second gives **31 edge-disjoint tetrahedra from any 426 triples**. It is independent of the earlier cases.
 
+[Joint Lean proof for the 14-, 15- and 16-point cases](SHARED-INPUTS.md). The earlier link table follows from the deletion table. The other finite hypotheses are explicit.
+
 ## How to verify
 
 Use Python 3.10 or later from the repository root. No third-party libraries or solver are required.
@@ -63,7 +65,7 @@ python3 -B ../ci/negative-lean.py
 lake env leanchecker --fresh -v Audit
 ```
 
-The formal workflow builds 270 project modules and checks 1,119 axiom reports against the standard list. It accepts 43 unaltered copies and requires the same proofs to reject 43 edits. These tests check whether the proofs depend on their statements. An edited statement may still have a different proof.
+The formal workflow builds 272 project modules and checks 1,128 reports of the axioms used against the standard list. It accepts 51 unaltered copies and requires the same proofs to reject 51 edits. These tests check whether the proofs depend on their statements. An edited statement may still have a different proof.
 
 ## Attribution and licensing
 

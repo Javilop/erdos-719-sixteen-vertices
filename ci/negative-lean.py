@@ -11,7 +11,16 @@ from tempfile import TemporaryDirectory
 
 formal = Path(__file__).resolve().parents[1] / "formal"
 source = (formal / "Bridge.lean").read_text()
+source += "\n" + (formal / "SharedInputs.lean").read_text()
 cases = [
+    ("base cases", "inputs_from_ranges", "base : Short.BaseCases", "base : True"),
+    ("eight range", "inputs_from_ranges", "eight : Short.RemainingEight", "eight : True"),
+    ("low-nine endpoint", "inputs_from_ranges", "low : Short.LowNine", "low : Short.Exclude 9 0 11"),
+    ("high-nine endpoint", "inputs_from_ranges", "high : Short.HighNine", "high : Short.Exclude 9 14 19"),
+    ("joint cut", "inputs_from_ranges", "cut : CutGraphCheck", "cut : True"),
+    ("joint deletion", "inputs_from_ranges", "del : DeletionCheck", "del : True"),
+    ("joint order", "through_sixteen_from_ranges", "n ≤ 16", "n ≤ 17"),
+    ("joint packing", "twenty_from_ranges", "M.card ≤ 20", "M.card ≤ 21"),
     ("dense triples", "dense_decomposition_sixteen", "425 ≤ H.card", "424 ≤ H.card"),
     ("dense packing", "dense_decomposition_sixteen", "30 ≤ nup", "29 ≤ nup"),
     ("order sixteen, inputs", "through_sixteen_points", "i : Inputs", "i : True"),
@@ -59,7 +68,7 @@ cases = [
 
 
 def run(path, change):
-    text = "import Bridge\nset_option autoImplicit false\nopen Finset Sauer.Small\nnamespace Sauer.Links\n"
+    text = "import SharedInputs\nset_option autoImplicit false\nopen Finset Sauer.Small\nnamespace Sauer.Links\n"
     regions = []
     for i, (label, name, old, new) in enumerate(cases):
         block = source.split("theorem " + name + " ", 1)[1].split("\n\n", 1)[0]

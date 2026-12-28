@@ -1,4 +1,14 @@
-import Bridge
+import SharedInputs
+
+#print axioms Sauer.Links.Short.at_most_two
+#print axioms Sauer.Links.Short.ordinary
+#print axioms Sauer.Links.Short.all_four
+#print axioms Sauer.Links.stable_ten_of_rich
+#print axioms Sauer.Links.link_of_deletion
+#print axioms Sauer.Links.inputs_iff_three
+#print axioms Sauer.Links.inputs_from_ranges
+#print axioms Sauer.Links.through_sixteen_from_ranges
+#print axioms Sauer.Links.twenty_from_ranges
 
 #print axioms Sauer.Links.is_alt
 #print axioms Sauer.Links.in_block
