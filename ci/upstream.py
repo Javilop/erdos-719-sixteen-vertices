@@ -15,6 +15,7 @@ upstream = {
     "7aa1bb617ff3de9f3a68e6f2e91e5055acd2eecced677628f341a342130f18d5",
 }
 reports = {
+    "Sauer.Links.dense_decomposition_sixteen",
     "Sauer.Links.Order16.vertex_total",
     "Sauer.Links.Order16.step_total",
     "Sauer.Links.Order16.cons_total",
@@ -1178,6 +1179,9 @@ def compare(directory):
     extra = r" \(i : Inputs\)"
     three = re.sub(r"\br\b", "3", body)
     head = "∀ (n : ℕ) (H : Finset (Finset (Fin n))), "
+    require(statement(source, "dense_decomposition_sixteen") ==
+            "∀ H : Finset (Finset (Fin 16)), (425 ≤ H.card ∨ 30 ≤ nup (simplices H 3)) →" + re.sub(r"\bn\b", "16", three),
+            "Unconditional dense decomposition at order sixteen")
     require(statement(source, "through_sixteen_points" + extra) ==
             head + "n ≤ 16 →" + three, "Rank three through order sixteen")
     require(statement(source, "packing_inequality_sixteen") ==
@@ -1210,7 +1214,7 @@ def compare(directory):
         require(statement(source, name) == scope + assumption + " →" + body,
                 "Unexpected hypotheses or conclusion in " + name)
     print(f"Five definitions and the restricted #719 conclusions match Formal Conjectures at {rev}.")
-    print("Through order sixteen and packing twenty use NineCheck, LinkGraphCheck, CutGraphCheck and DeletionCheck. The packing inequality and 426-edge corollary at order sixteen are unconditional.")
+    print("Through order sixteen and packing twenty use NineCheck, LinkGraphCheck, CutGraphCheck and DeletionCheck. The packing inequality and 426-edge corollary at order sixteen are unconditional. The new decomposition with 425 triples or 30 packed tetrahedra also has no external premise.")
 
 def audit(log):
     actual = set()

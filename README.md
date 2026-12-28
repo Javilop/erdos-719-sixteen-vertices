@@ -23,6 +23,10 @@ python3 -B ci/negative.py
 - The [negative controls](ci/negative.py) exercise each certificate once unchanged and six times after deliberate corruption. All 36 alterations must fail.
 - The [workflow](.github/workflows/verify.yml) also checks [file digests](SHA256SUMS). The arithmetic and Lean jobs check the same six new certificates independently.
 
+## Decomposition without the four finite premises
+
+On **16 points**, the decomposition in #719 holds as soon as the triple family has at least **425 triples** or admits **30 tetrahedra with no common triple between any two**. See [dense_decomposition_sixteen](formal/Bridge.lean#L166-L179) and the [review guide](REVIEW-g5y72m.md). This is a consequence of the existing packing inequality. The full range still uses the four finite hypotheses.
+
 ## Which results enter the argument
 
 Section 2 proves the weighted packing lemma for any family of four-sets on sixteen points. [dense.json](data/dense.json) uses the lemma with all vertices unmarked and no degree constraints beyond the trivial ones. This proves Theorem 2.
@@ -59,7 +63,7 @@ python3 -B ../ci/negative-lean.py
 lake env leanchecker --fresh -v Audit
 ```
 
-The formal workflow builds 270 project modules and checks 1,118 axiom reports against the standard list. It accepts 41 unaltered copies and requires the same proofs to reject 41 edits. These tests check whether the proofs depend on their statements. An edited statement may still admit a different proof.
+The formal workflow builds 270 project modules and checks 1,119 axiom reports against the standard list. It accepts 43 unaltered copies and requires the same proofs to reject 43 edits. These tests check whether the proofs depend on their statements. An edited statement may still have a different proof.
 
 ## Attribution and licensing
 

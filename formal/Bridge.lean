@@ -163,4 +163,19 @@ theorem thirty_one_packed :
       ∃ M ⊆ simplices H 3, Packed M ∧ 31 ≤ M.card := by
   exact Order16.thirty_one_packed
 
+theorem dense_decomposition_sixteen :
+    ∀ H : Finset (Finset (Fin 16)), (425 ≤ H.card ∨ 30 ≤ nup (simplices H 3)) →
+    H.IsUniform 3 → ∃ D : Finset (Finset (Fin 16)),
+      H.IsCompleteHypergraphDecomposition 3 D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber 16 3 (3 + 1) := by
+  intro H window h
+  have estimate := Order16.density_sixteen H h
+  have base := Turan.lower16
+  obtain ⟨M,q⟩ := pack_exists (simplices H 3)
+  obtain ⟨D,s,b⟩ := partition_of_packing h q.1 q.2.1
+  rw [←max_nup q] at b
+  refine ⟨D,s,?_⟩
+  change D.card ≤ Hypergraph.cliqueExtremalNumber 16 3 4
+  omega
+
 end Sauer.Links

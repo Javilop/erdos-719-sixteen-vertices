@@ -1,4 +1,4 @@
-"""Forty-one independent changes to the restricted statements, in one Lean process.
+"""Check the restricted statements under independent changes in one Lean process.
 
 First compile the unaltered copies as a control. Each negative copy has a
 fresh declaration name and refers only to the original compiled project.
@@ -12,6 +12,8 @@ from tempfile import TemporaryDirectory
 formal = Path(__file__).resolve().parents[1] / "formal"
 source = (formal / "Bridge.lean").read_text()
 cases = [
+    ("dense triples", "dense_decomposition_sixteen", "425 ≤ H.card", "424 ≤ H.card"),
+    ("dense packing", "dense_decomposition_sixteen", "30 ≤ nup", "29 ≤ nup"),
     ("order sixteen, inputs", "through_sixteen_points", "i : Inputs", "i : True"),
     ("order sixteen, range", "through_sixteen_points", "n ≤ 16", "n ≤ 17"),
     ("order sixteen, target", "through_sixteen_points", "D.card ≤ Hypergraph.cliqueExtremalNumber n", "D.card < Hypergraph.cliqueExtremalNumber n"),
